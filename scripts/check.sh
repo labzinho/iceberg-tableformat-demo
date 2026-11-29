@@ -1,6 +1,6 @@
 #!/bin/bash
 # Verificação do ambiente do laboratório Apache Iceberg.
-#   curl -sS https://raw.githubusercontent.com/infobarbosa/iceberg-tableformat-demo/main/scripts/check.sh | bash
+#   curl -sS https://raw.githubusercontent.com/labzinho/iceberg-tableformat-demo/main/scripts/check.sh | bash
 
 cd ~/project 2>/dev/null || { echo "✗ pasta ~/project não encontrada: rode no terminal do code-server"; exit 1; }
 

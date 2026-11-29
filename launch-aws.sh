@@ -3,7 +3,7 @@
 # Provisionamento na AWS (EC2 + code-server) - Laboratório Apache Iceberg Table Format Demo
 # Roda no AWS CloudShell ou em qualquer máquina com a AWS CLI v2 configurada.
 # Autor: Prof. Barbosa (infobarbosa@gmail.com)
-# Repositório: https://github.com/infobarbosa/iceberg-tableformat-demo
+# Repositório: https://github.com/labzinho/iceberg-tableformat-demo
 # ==============================================================================
 
 set -euo pipefail
@@ -213,7 +213,7 @@ docker run -d \
   --restart always \
   -p 8080:8080 \
   -v /home/ubuntu/workspace:/home/barbosa/project \
-  ghcr.io/infobarbosa/iceberg-lab-docker-image:'"${IMAGE_TAG}"'
+  ghcr.io/labzinho/iceberg-lab-docker-image:'"${IMAGE_TAG}"'
 '
 
 # Lancamento da instancia

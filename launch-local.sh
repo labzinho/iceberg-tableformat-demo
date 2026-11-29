@@ -4,9 +4,9 @@
 # Roda em qualquer máquina Linux ou macOS com Docker. Não usa a AWS para nada,
 # exceto na Parte IV do roteiro, se houver credenciais em ~/.aws.
 # Autor: Prof. Barbosa (infobarbosa@gmail.com)
-# Repositório: https://github.com/infobarbosa/iceberg-tableformat-demo
+# Repositório: https://github.com/labzinho/iceberg-tableformat-demo
 #
-#   curl -sS https://raw.githubusercontent.com/infobarbosa/iceberg-tableformat-demo/main/launch-local.sh | bash
+#   curl -sS https://raw.githubusercontent.com/labzinho/iceberg-tableformat-demo/main/launch-local.sh | bash
 #
 # Variáveis opcionais:
 #   LAB_DIR      pasta do laboratório no host   (padrão: ~/iceberg-lab)
@@ -20,7 +20,7 @@ set -euo pipefail
 LAB_DIR="${LAB_DIR:-$HOME/iceberg-lab}"
 LAB_PORTA="${LAB_PORTA:-8080}"
 IMAGE_TAG="${IMAGE_TAG:-latest}"
-IMAGEM="ghcr.io/infobarbosa/iceberg-lab-docker-image:${IMAGE_TAG}"
+IMAGEM="ghcr.io/labzinho/iceberg-lab-docker-image:${IMAGE_TAG}"
 CONTAINER="iceberg-lab"
 ESPACO_MINIMO_GB=5
 

@@ -61,7 +61,7 @@ Cada seção apresenta **um conceito** e em seguida a prática. As seções se e
 
 ### Os dados
 
-O [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) reúne cerca de **100 mil pedidos reais** (anonimizados) feitos entre 2016 e 2018 em marketplaces brasileiros. Os dados são da Olist, sob a licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); o laboratório baixa uma cópia de [infobarbosa/dataset-olist](https://github.com/infobarbosa/dataset-olist), que existe só para dispensar o login no Kaggle.
+O [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) reúne cerca de **100 mil pedidos reais** (anonimizados) feitos entre 2016 e 2018 em marketplaces brasileiros. Os dados são da Olist, sob a licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); o laboratório baixa uma cópia de [labzinho/dataset-olist](https://github.com/labzinho/dataset-olist), que existe só para dispensar o login no Kaggle.
 
 A tabela principal é a de pedidos. Cada pedido tem um ciclo de vida — comprado, aprovado, entregue à transportadora, entregue ao cliente — e o dataset traz a data de cada etapa. É isso que torna o caso bom para estudar um formato de tabela: **todo mês chegam pedidos novos e pedidos antigos mudam de status**.
 
@@ -155,7 +155,7 @@ Não há banco de dados para subir: o Iceberg é um formato de arquivos. O catá
 No terminal do CloudShell, execute:
 
 ```sh
-curl -sS https://raw.githubusercontent.com/infobarbosa/iceberg-tableformat-demo/main/launch-aws.sh | bash
+curl -sS https://raw.githubusercontent.com/labzinho/iceberg-tableformat-demo/main/launch-aws.sh | bash
 
 ```
 
@@ -190,7 +190,7 @@ Os recursos da Parte IV (bucket S3, database do Glue) também continuam na conta
 ### Verificando o ambiente
 
 ```sh
-curl -sS https://raw.githubusercontent.com/infobarbosa/iceberg-tableformat-demo/main/scripts/check.sh | bash
+curl -sS https://raw.githubusercontent.com/labzinho/iceberg-tableformat-demo/main/scripts/check.sh | bash
 
 ```
 
@@ -235,9 +235,9 @@ Todos os comandos do roteiro rodam na pasta `~/project`, onde o terminal do code
 cd ~/project
 mkdir -p dados
 curl -sSL -o dados/olist_orders_dataset.csv.gz \
-  https://raw.githubusercontent.com/infobarbosa/dataset-olist/main/data/olist_orders_dataset.csv.gz
+  https://raw.githubusercontent.com/labzinho/dataset-olist/main/data/olist_orders_dataset.csv.gz
 curl -sSL -o dados/olist_products_dataset.csv.gz \
-  https://raw.githubusercontent.com/infobarbosa/dataset-olist/main/data/olist_products_dataset.csv.gz
+  https://raw.githubusercontent.com/labzinho/dataset-olist/main/data/olist_products_dataset.csv.gz
 ls -lh dados
 
 ```
@@ -1351,7 +1351,7 @@ A mudança de schema foi um commit só de metadados: um `metadata.json` novo, qu
 ```sh
 # 7.c.1
 curl -sSL -o dados/product_category_name_translation.csv.gz \
-  https://raw.githubusercontent.com/infobarbosa/dataset-olist/main/data/product_category_name_translation.csv.gz
+  https://raw.githubusercontent.com/labzinho/dataset-olist/main/data/product_category_name_translation.csv.gz
 python3 - <<'EOF'
 from lab import *
 import duckdb
@@ -3024,7 +3024,7 @@ E execute de novo a partir da seção 2.b (ou da 3, se não quiser refazer o lak
 O mesmo ambiente roda em qualquer máquina Linux ou macOS com Docker e uns 5 GB livres em disco:
 
 ```sh
-curl -sS https://raw.githubusercontent.com/infobarbosa/iceberg-tableformat-demo/main/launch-local.sh | bash
+curl -sS https://raw.githubusercontent.com/labzinho/iceberg-tableformat-demo/main/launch-local.sh | bash
 
 ```
 
@@ -3035,7 +3035,7 @@ Rodar o script de novo só religa o container, se ele já existir. Para parar: `
 As Partes I a III funcionam sem nada mais. A Parte IV precisa de credenciais AWS: se existir um `~/.aws`, o script o monta dentro do container (somente leitura) com o perfil `default`. Para usar outro perfil, ou outra porta:
 
 ```sh
-curl -sS https://raw.githubusercontent.com/infobarbosa/iceberg-tableformat-demo/main/launch-local.sh | AWS_PROFILE=meu-perfil LAB_PORTA=8081 bash
+curl -sS https://raw.githubusercontent.com/labzinho/iceberg-tableformat-demo/main/launch-local.sh | AWS_PROFILE=meu-perfil LAB_PORTA=8081 bash
 
 ```
 
@@ -3043,7 +3043,7 @@ curl -sS https://raw.githubusercontent.com/infobarbosa/iceberg-tableformat-demo/
 
 ```sh
 mkdir -p iceberg-lab && cd iceberg-lab
-curl -sSLO https://raw.githubusercontent.com/infobarbosa/iceberg-tableformat-demo/main/compose.yaml
+curl -sSLO https://raw.githubusercontent.com/labzinho/iceberg-tableformat-demo/main/compose.yaml
 docker compose up -d
 
 ```
